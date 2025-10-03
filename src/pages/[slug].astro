@@ -1,0 +1,24 @@
+---
+import { getEntryBySlug } from "astro:content";
+import ContentLayout from "../layouts/ContentLayout.astro";
+
+// slug z URL, např. /about → načte about.md
+export function getStaticPaths() {
+  return [
+    { params: { slug: decodeURI("%5Bpage%5D") }}, // decodes to "[page]"
+  ]
+}
+const { slug } = Astro.params;
+const page = await getEntryBySlug("pages", slug);
+console.log(page);
+
+if (!page) {
+    throw new Error(`Stránka ${slug} nenalezena`);
+}
+
+const { Content, data } = page;
+---
+
+<ContentLayout title={data.title} description={data.description}>
+    <Content />
+</ContentLayout>

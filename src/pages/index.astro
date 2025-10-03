@@ -1,0 +1,21 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Carousel from "../components/carousel/Carousel";
+
+const slides = [
+	"/images/1.jpg",
+	"/images/2.jpg",
+	"/images/3.jpg",
+	"/images/4.jpg",
+]
+---
+
+<Layout title="Moje Astro stránka">
+	<h1 class="text-3xl font-bold mb-4 font-poppins">Vítej na modernizovaném webu 🚀</h1>
+	<p>
+		Toto je ukázka, jak může vypadat přepsání z Bootstrapu do Astra +
+		Tailwindu.
+	</p>
+	<Carousel slides={slides} interval={5000} client:load/>
+
+</Layout>
