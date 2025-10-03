@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css'
 const { title } = Astro.props;
+import Header from "../components/header/Header.astro";
+
+
 ---
 
 <html lang="cs">
@@ -10,14 +13,8 @@ const { title } = Astro.props;
     <title>{title}</title>
   </head>
   <body class="min-h-screen bg-gray-50 text-gray-800 dark:bg-blue-900" >
-    <header class="bg-white shadow p-4">
-      <nav class="max-w-5xl mx-auto flex gap-6">
-        <a href="/" class="font-semibold">Domů</a>
-        <a href="/contact">Formulář</a>
-        <a href="/data">Tabulka</a>
-      </nav>
-    </header>
-
+    <Header />
+    
     <main class="max-w-5xl mx-auto p-6">
       <div class="max-w-3xl mx-auto p-6">
         <!-- Přepínač dark/light -->

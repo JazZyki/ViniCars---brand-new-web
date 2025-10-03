@@ -1,0 +1,8 @@
+---
+import NavMenu from '../header/NavMenu';
+import TopMenu from '../header/TopMenu.astro';
+---
+<header className="relative bg-white dark:bg-gray-900 shadow z-40">
+    <TopMenu />
+    <NavMenu client:load />
+</header>
