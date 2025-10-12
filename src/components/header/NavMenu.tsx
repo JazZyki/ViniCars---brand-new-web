@@ -4,87 +4,120 @@ import { Menu, X, ChevronDown } from "lucide-react";
 export default function NavMenu() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [desktopServicesOpen, setDesktopServicesOpen] = useState(false);
 
   return (
-    <>
-      <div className="flex justify-between items-center max-w-7xl mx-auto px-4 py-3">
-        <a href="/" className="flex items-center">
-          <img src="/logo.jpg" alt="Logo firmy" className="h-12" />
-        </a>
+    <div className="flex items-center justify-between mt-8 w-[80vw] pb-4 m-auto">
+      <a href="/" className="flex items-center">
+        <img src="/logo.png" alt="Logo firmy" className="h-12" />
+      </a>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center">
-          <ul className="flex gap-6 items-center font-medium">
-            {/* Služby: group + focus-within */}
-            <li className="relative group">
-              <button
-                className="flex items-center gap-1 px-2 py-1 hover:text-blue-600 dark:hover:text-blue-400 transition"
-                aria-haspopup="true"
-              >
-                Služby <ChevronDown size={16} />
-              </button>
+      {/* Desktop nav */}
+      <nav className="hidden md:flex items-center font-roboto uppercase text-secondary">
+        <ul className="flex gap-6 items-center font-bold">
+          {/* === Služby === */}
+          <li
+            className="relative"
+            onMouseEnter={() => setDesktopServicesOpen(true)}
+            onMouseLeave={() => setDesktopServicesOpen(false)}
+          >
+            <button
+              className="flex items-center gap-1 py-1 uppercase hover:text-accent transition-all"
+              aria-haspopup="true"
+            >
+              Služby <ChevronDown size={16} className={`transition-transform ${desktopServicesOpen ? "rotate-180" : ""}`} />
+            </button>
 
-              {/* Submenu: zpočátku skryté, při group-hover nebo focus-within zobrazit.
-                  - pointer-events-none když hidden (zabrání náhodným klikům)
-                  - translate-y-1 pro jemný pohyb
-                  - žádné velké mt-*, aby mezi tlačítkem a submenu nebyla mezera */}
+            {desktopServicesOpen && (
               <ul
-                className={
-                  "absolute left-0 top-full mt-0 w-64 bg-white dark:bg-gray-800 shadow-lg rounded-lg " +
-                  "opacity-0 translate-y-1 pointer-events-none " +
-                  "group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto " +
-                  "focus-within:opacity-100 focus-within:translate-y-0 focus-within:pointer-events-auto " +
-                  "transition-all duration-150 z-50"
-                }
+                className="flex flex-col gap-4 absolute left-0 top-full mt-0 w-80 bg-white dark:bg-gray-800 shadow-lg rounded-lg p-4 z-50"
               >
                 <li>
-                  <a
-                    href="/services/pdr"
-                    className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
-                  >
-                    Oprava karoserie bez lakování (PDR)
+                  <a className="group text-secondary transition-all duration-300 ease-in-out" href="/services/pdr">
+                    <span className="pb-2 bg-left-bottom bg-gradient-to-r from-primary to-secondary bg-[length:0%_3px] bg-no-repeat group-hover:bg-[length:100%_3px] transition-all duration-500 ease-out">
+                      Oprava karoserie bez lakování (PDR)
+                    </span>
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="/services/pdr-kroupy"
-                    className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
-                  >
-                    Opravy po kroupách a krupobití (PDR)
+                  <a className="group text-secondary transition-all duration-300 ease-in-out" href="/services/prd-kroupy">
+                    <span className="pb-2 bg-left-bottom bg-gradient-to-r from-primary to-secondary bg-[length:0%_3px] bg-no-repeat group-hover:bg-[length:100%_3px] transition-all duration-500 ease-out">
+                      Opravy po kroupách a krupobití (PDR)
+                    </span>
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="/services/pojistka"
-                    className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
-                  >
-                    Vyřízení pojistné události ZDARMA
+                  <a className="group text-secondary transition-all duration-300 ease-in-out" href="/services/pojistka">
+                    <span className="pb-2 bg-left-bottom bg-gradient-to-r from-primary to-secondary bg-[length:0%_3px] bg-no-repeat group-hover:bg-[length:100%_3px] transition-all duration-500 ease-out">
+                      Vyřízení pojistné události ZDARMA
+                    </span>
                   </a>
                 </li>
               </ul>
-            </li>
+            )}
+          </li>
 
-            {/* Ostatní položky */}
-            <li><a href="/services/liquidation-centers" className="hover:text-blue-600 dark:hover:text-blue-400">Likvidační centra</a></li>
-            <li><a href="/services/price-list" className="hover:text-blue-600 dark:hover:text-blue-400">Ceník</a></li>
-            <li><a href="/services/tire-service" className="hover:text-blue-600 dark:hover:text-blue-400">Pneuservis</a></li>
-            <li><a href="/gallery" className="hover:text-blue-600 dark:hover:text-blue-400">Fotogalerie</a></li>
-            <li><a href="/reviews" className="hover:text-blue-600 dark:hover:text-blue-400">Recenze</a></li>
-            <li><a href="/about" className="hover:text-blue-600 dark:hover:text-blue-400">Společnost</a></li>
-            <li><a href="/poptavka" className="hover:text-blue-600 dark:hover:text-blue-400">Poptávkový formulář</a></li>
-            <li><a href="/kontakt" className="hover:text-blue-600 dark:hover:text-blue-400">Kontakt</a></li>
-          </ul>
-        </nav>
+          {/* Ostatní položky */}
+          <li>
+            <a className="group text-secondary transition-all duration-300 ease-in-out" href="/liquidation-centers">
+              <span className="pb-2 bg-left-bottom bg-gradient-to-r from-primary to-secondary bg-[length:0%_3px] bg-no-repeat group-hover:bg-[length:100%_3px] transition-all duration-500 ease-out">
+                Likvidační centra
+              </span>
+            </a>
+          </li>
+          <li>
+            <a className="group text-secondary transition-all duration-300 ease-in-out" href="/price-list">
+              <span className="pb-2 bg-left-bottom bg-gradient-to-r from-primary to-secondary bg-[length:0%_3px] bg-no-repeat group-hover:bg-[length:100%_3px] transition-all duration-500 ease-out">
+                Ceník
+              </span>
+            </a>
+          </li>
+          <li>
+            <a className="group text-secondary transition-all duration-300 ease-in-out" href="/pneuservis">
+              <span className="pb-2 bg-left-bottom bg-gradient-to-r from-primary to-secondary bg-[length:0%_3px] bg-no-repeat group-hover:bg-[length:100%_3px] transition-all duration-500 ease-out">
+                Pneuservis
+              </span>
+            </a>
+          </li>
+          <li>
+            <a className="group text-secondary transition-all duration-300 ease-in-out" href="/fotogalery">
+              <span className="pb-2 bg-left-bottom bg-gradient-to-r from-primary to-secondary bg-[length:0%_3px] bg-no-repeat group-hover:bg-[length:100%_3px] transition-all duration-500 ease-out">
+                Fotogalerie
+              </span>
+            </a>
+          </li>
+          <li>
+            <a className="group text-secondary transition-all duration-300 ease-in-out" href="/about-company">
+              <span className="pb-2 bg-left-bottom bg-gradient-to-r from-primary to-secondary bg-[length:0%_3px] bg-no-repeat group-hover:bg-[length:100%_3px] transition-all duration-500 ease-out">
+                Společnost
+              </span>
+            </a>
+          </li>
+          <li>
+            <a className="group text-secondary transition-all duration-300 ease-in-out" href="/inquiry-form">
+              <span className="pb-2 bg-left-bottom bg-gradient-to-r from-primary to-secondary bg-[length:0%_3px] bg-no-repeat group-hover:bg-[length:100%_3px] transition-all duration-500 ease-out">
+                Poptávkový formulář
+              </span>
+            </a>
+          </li>
+          <li>
+            <a className="group text-secondary transition-all duration-300 ease-in-out" href="/contact">
+              <span className="pb-2 bg-left-bottom bg-gradient-to-r from-primary to-secondary bg-[length:0%_3px] bg-no-repeat group-hover:bg-[length:100%_3px] transition-all duration-500 ease-out">
+                Kontakt
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
 
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMobileOpen((s) => !s)}
-          className="md:hidden p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
+      {/* Mobile hamburger */}
+      <button
+        onClick={() => setMobileOpen((s) => !s)}
+        className="md:hidden p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
+        aria-label="Toggle menu"
+      >
+        {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
 
       {/* Mobile menu (state controlled) */}
       {mobileOpen && (
@@ -118,6 +151,6 @@ export default function NavMenu() {
           </ul>
         </div>
       )}
-    </>
+    </div>
   );
 }

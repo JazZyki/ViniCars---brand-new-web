@@ -1,21 +1,36 @@
 ---
+import { FileX } from "lucide-react";
 import Layout from "../layouts/Layout.astro";
-import Carousel from "../components/carousel/Carousel";
-
-const slides = [
-	"/images/1.jpg",
-	"/images/2.jpg",
-	"/images/3.jpg",
-	"/images/4.jpg",
-]
+import { ColorWheelIcon } from "@radix-ui/react-icons";
 ---
 
 <Layout title="Moje Astro stránka">
-	<h1 class="text-3xl font-bold mb-4 font-poppins">Vítej na modernizovaném webu 🚀</h1>
-	<p>
-		Toto je ukázka, jak může vypadat přepsání z Bootstrapu do Astra +
-		Tailwindu.
-	</p>
-	<Carousel slides={slides} interval={5000} client:load/>
-
+    <section class="flex flex-row w-full mb-8">
+        <div class="w-3/5">
+            <h2>Paintless Dent Repair (PDR)</h2>
+            <p>
+                Metoda PDR představuje moderní způsob opravy karoserie bez
+                nutnosti lakování. Metoda je velmi rychlá a šetrná k vozu. PDR
+                se obvykle využívá pro opravy po krupobití nebo vyrovnání
+                promáčklin z provozu. Oprava karoserie probíhá bez demontáže
+                dílů, bez lakování a kytování. Využívá se paměťového efektu
+                plechu a pomocí speciálního postupu a nástrojů jsou důlky
+                odborně vyrovnány. PDR opravy preferují české i zahraniční
+                pojišťovny. Máte-li zájem, můžete nás kdykoli kontaktovat a
+                rezervovat si termín nezávazné prohlídky vašeho vozidla!
+            </p>
+        </div>
+        <div class="w-2/5 flex justify-center items-center">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/8-83T0B2Q4A?si=7G83ZYZa24_iIgwM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </section>
+    <!-- Google Reviews -->
+    <div>
+        <script src="https://elfsightcdn.com/platform.js" async></script>
+        <div
+            class="elfsight-app-55c1f957-a30a-4cb8-b390-99c87db9a8a3"
+            data-elfsight-app-lazy
+        >
+        </div>
+    </div>
 </Layout>

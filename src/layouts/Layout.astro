@@ -2,8 +2,30 @@
 import '../styles/global.css'
 const { title } = Astro.props;
 import Header from "../components/header/Header.astro";
+import Footer from '../components/footer/Footer.astro';
+const isHomepage = Astro.url.pathname === "/";
+import Carousel from "../components/carousel/Carousel";
 
-
+const slides = [
+  {
+    image: "/carousel/carousel-3.jpg",
+    title: "Opravy po krupobití po celé ČR",
+    text: "Máte promáčkliny nebo důlky v karoserii? Vrátíme vás v čase! Opravíme vaši karoserii bez lakování, rychle a šetrně metodou PDR.",
+    button: { label: "Vyplňte poptávkový formulář", href: "/poptavka" },
+  },
+  {
+    image: "/carousel/carousel-1.jpg",
+    title: "Opravy karoserie bez lakování",
+    text: "Rychlé, šetrné a cenově dostupné opravy poškození karoserie metodou PDR.",
+    button: { label: "Zjistit více", href: "/services/pdr" },
+  },
+  {
+    image: "/carousel/carousel-2.jpg",
+    title: "Vyřízení pojistné události zdarma",
+    text: "Pomůžeme vám s vyřízením pojistné události a komunikací s pojišťovnou, aby byla vaše oprava co nejjednodušší.",
+    button: { label: "Detail služby", href: "/services/pojistka" },
+  },
+];
 ---
 
 <html lang="cs">
@@ -12,28 +34,22 @@ import Header from "../components/header/Header.astro";
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
   </head>
-  <body class="min-h-screen bg-gray-50 text-gray-800 dark:bg-blue-900" >
+  <body class="min-h-screen bg-background text-gray-800 dark:bg-blue-900" >
     <Header />
     
-    <main class="max-w-5xl mx-auto p-6">
-      <div class="max-w-3xl mx-auto p-6">
-        <!-- Přepínač dark/light -->
-        <button
-          class="mb-6 px-3 py-2 rounded bg-gray-200 dark:bg-gray-700"
-          onclick="document.documentElement.classList.toggle('dark')"
-        >
-          Přepnout Dark Mode
-        </button>
-  
+    {isHomepage ? (
+      <Carousel 
+        slides={slides} 
+        interval={1000000} 
+        client:load/>
+    ): null}
+    <main class="max-w-[80vw] mx-auto p-6">
         <!-- Obsah Markdownu -->
         <article class="prose prose-lg prose-blue dark:prose-dark">
           <slot />
         </article>
-      </div>
     </main>
 
-    <footer class="text-center text-sm text-gray-500 py-6">
-      © 2025 Moje Firma
-    </footer>
+    <Footer />
   </body>
 </html>

@@ -1,8 +1,39 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
+
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-poppins: Poppins, sans-serif;
+  --color-primary: #168E33; /*Green*/
+  --color-secondary: #204F2B; /*Dark Green*/
+  --color-accent: #8F151D; /*Red*/
+  --color-accentSecondary: #3A1C1E; /*Dark Red*/
+  --color-background: #FFF6E7; /*Light Cream*/
+  --color-accent2: #A6FFBC; /*Light Green*/
+
+  --font-roboto: 'Roboto Condensed', sans-serif;
+  --font-raleway: 'Raleway', sans-serif;
 }
 
+@layer base {
+  :root {
+    --color-background: #ffffff;
+    --color-text: #000000;
+    --color-primary: #168E33; /*Green*/
+
+  }
+
+  .dark {
+    --color-background: #121212;
+    --color-text: #ffffff;
+  }
+}
+@layer base {
+  html, body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    transition: background-color 0.3s, color 0.3s;
+  }
+}
